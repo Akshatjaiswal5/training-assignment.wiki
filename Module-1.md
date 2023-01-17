@@ -75,3 +75,13 @@ git diff <filename> //displays all unstaged names in a particular file
 git diff <branch1> origin/<branch2>	#show diff referenced from second branch
 git diff <branch1> <branch2> <filename> #show diff only between specific file
 ```
+## branching
+Git works by having different branches, which can be local or remote, can be worked on by different people on different machines and can be merged and diverged, and interacted with.
+
+### How to create a branch
+  All repos start with initial branch which is usually master or main
+  Branches can be of two types: Local and Remote
+  You can create a branch using:
+```
+git branch <branchname>
+```
