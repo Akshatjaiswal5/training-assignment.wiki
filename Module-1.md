@@ -60,7 +60,7 @@ git restore --staged <filename>  //removes files from staging area
 git rm --cached <filename>
 git commit -m "<Message>"  //removes the file from tracking, does not delete it from your machine, but will be deleted from other machines when they pull.
 
-``
+```
 ![18333fig0201-tn](https://user-images.githubusercontent.com/68910240/212826672-9fbcd6bd-38ca-4253-b75e-346b09c54955.png)
 
 
