@@ -19,3 +19,13 @@ Note:
 - There can be custom variables present in git configs too
 - There are some specific variables in specific level of configs and some common ones too.
 
+## Repository
+A Git repository is simply a database containing all the information needed to retain and manage the revisions and history of a project.
+All of this repository data is stored at the root of your working directory in a hidden subdirectory named .git.
+Commands:
+```
+git clone <url> //copies a remote repository into your machine
+git init // creates a new empty repository
+```
+
+
