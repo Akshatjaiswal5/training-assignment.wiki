@@ -3,9 +3,9 @@
 ## Configuration - Git config
 It is a configuration file that holds basic settings such as username, email, defaults etc.
 There are 3 type of config files:
-1. System: usr/local/git/etc/gitconfig
-2. Global: $home/.gitconfig
-3. Local: .git/config
+1. **System**: usr/local/git/etc/gitconfig
+2. **Global**: $home/.gitconfig
+3. **Local**: .git/config
 Priority is given to the most local file.
 Commands:
 ```
@@ -32,23 +32,23 @@ A commit is a snapshot of a project. Each commit must have a commit message.
 
 ## Stages of a file
 Each file is in one of 4 states:
-1.Untracked: This file git ignores and does not consider part of repository
+1.**Untracked**: This file git ignores and does not consider part of repository
 - Every newly created file/ renamed file is untracked by default
 ```
 git add <filename>
 ``
 this command adds this file to 'tracked' status.
 
-2.Tracked: This file is now tracked for changes
+2.**Tracked**: This file is now tracked for changes
 - Now you can edit/add files
 
-3.Modified: Any edited file is in modified stage
+3.**Modified**: Any edited file is in modified stage
 ```
 git add <filename>
 ``
 This command adds the file to the staging area.
 
-4.Staged
+4.**Staged**
 The Staging area is a buffer zone. Files must be added to the staging area for the next step of commit.
 Now you can commit the file and it will be placed in Tracked state again.
 This is the loop that it works within.
@@ -63,4 +63,15 @@ git commit -m "<Message>"  //removes the file from tracking, does not delete it 
 ```
 ![18333fig0201-tn](https://user-images.githubusercontent.com/68910240/212826672-9fbcd6bd-38ca-4253-b75e-346b09c54955.png)
 
+## .gitignore
+This file contains list of files to be untracked permanently even if git add . is run.
 
+## diffing
+Git has some commands to display changes between different files across branches and commits
+```
+git diff //displays all unstaged changes
+git diff <filename> //displays all unstaged names in a particular file
+
+git diff <branch1> origin/<branch2>	#show diff referenced from second branch
+git diff <branch1> <branch2> <filename> #show diff only between specific file
+```
