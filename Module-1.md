@@ -87,7 +87,7 @@ git checkout -b <branchname> //creates the branch and switches to it
 
 - **git merge** merges or consumes the branch into your current branch, combining all the changes and showing if there is conflicts.
 ```
-git merge <otherbranch> //merge 'otherbranch' into your current branch, otherbranch no longer exists
+git merge <otherbranch> //merge 'otherbranch' into your current branch, other branch continues
 ```
 ![image](https://user-images.githubusercontent.com/68910240/213088437-ec3654a0-a16c-4847-848c-fd9aac841a6b.png)
 - **git rebase**  takes the current branch and appends it to other branch. In my words , it let your branch overtake other branch.
@@ -135,8 +135,56 @@ git revert <branchname> <ref> //reverse changes to snapshot at the time of ref
 ```
 git cherry-pick <commit1> <commit2> <...> //copies those commits and append it to current branch
 ```
+## git log
+git log lists the commits made in that repository in reverse chronological order
+```
+git log //show commits  
+git log -p // show diff files  
+git log -p <path>  // show diff specified files
+```
+
+##  merge conflicts
+Merge conflicts usually occur when multiple developers work on the same code of a project or when they work with several development branches. Git merge warns the user about these conflicts. Although most merge conflicts resolve automatically, there are cases when git merge cannot resolve an issue.
+```
+  
+git checkout --ours <file name>  // Accept the local version. 
+git merge --strategy-option ours //Alternatively, to accept the local version for all conflicting files,   
+git checkout --theirs <file name> // Accept the remote version   
+git merge --strategy-option theirs // Accept the remote version for all conflicting files
+ ```
+
+Individual merge conflicts can be solved via a merge tool such  VScode: 
+```
+git config merge.tool vscode
+git config merge.conflictstyle diff3 
+git config mergetool.prompt false
+```
+## remote
+You can clone a remote repository or add a remote origin, after which you will have access to what is called remote branches
+```
+git clone <url>
+git remote add origin <url>
+```
+Remote branches reflect the state of remote repositories (since you last talked to those remote repositories). They help you understand the difference between your local work and what work is public
+Remote branches have the special property that when you check them out, you are put into detached `HEAD` mode. Git does this on purpose because you can't work on these branches directly; you have to work elsewhere and then share your work with the remote
+
+![image](https://user-images.githubusercontent.com/68910240/213125328-d2f0e21f-9adb-49d2-855e-41953964f21a.png)
+
+
+**git fetch** allows us to update these remote repositories to their remote version
+git fetch  performs two main steps It:
+-   downloads the commits that the remote has but are missing from our local repository, and...
+-   updates where our remote branches point (for instance,  origin/main)
+
+After fetching those branches you can simply play with it with git merge, git rebase, git cherry-pick etc.
+As a shorthand for git fetch + git merge (whatever was fetched) there is a command ****git pull****
+
+
+**git push** allows us to do the reverse of git pull, it publishes your changes onto remote branches and remote repository
+git push is denied if there is a conflict in file history.
+thus firstly we need to pull changes, make them compatible and then push is allowed
 
 
 
-
+ 
 
