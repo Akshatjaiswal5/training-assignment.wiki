@@ -121,6 +121,7 @@ git branch -f <branchname> <ref> //moves the branch to that ref forcefully
   
 While resetting works great for local branches on your own machine, its method of "rewriting history" doesn't work for remote branches that others are using.
 In order to reverse changes and  _share_  those reversed changes with others, we need to use  **git revert** which creates a new commit.
+
 ![image](https://user-images.githubusercontent.com/68910240/213102220-bc17605c-00a9-4f39-a015-1669a4b1fbd8.png)
 ```
 Commands:
