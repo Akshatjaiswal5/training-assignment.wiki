@@ -96,6 +96,7 @@ git diff <branch1> <branch2> <filename> #show diff only between specific file
 ## Branching
 
 Git works by having different branches, which can be local or remote, can be worked on by different people on different machines and can be merged and diverged, and interacted with.
+![download (1)](https://user-images.githubusercontent.com/68910240/213365236-3c700014-a69a-4e3a-bc45-64594767b3eb.png)
 
 ```
 git branch <branchname> //creates a new branch
@@ -113,7 +114,7 @@ It merges or consumes the branch into your current branch, combining all the cha
 git merge <otherbranch> //merge 'otherbranch' into your current branch, other branch continues
 ```
 
-[image](https://user-images.githubusercontent.com/68910240/213088437-ec3654a0-a16c-4847-848c-fd9aac841a6b.png)
+
 
 ### git rebase
 
@@ -123,7 +124,7 @@ It takes the current branch and appends it to other branch. In my words , it let
 git rebase <otherbranch> //takes current branch and append it to  'otherbranch', now your current branch and the otherbranch is on same linear path, but current branch is ahead some commits
 ```
 
-[image](https://user-images.githubusercontent.com/68910240/213088698-c18f19c9-281b-492d-849c-87b559eaf3e4.png)
+
 
 ### git checkout
 
@@ -153,7 +154,7 @@ git branch -f <branchname> <ref> //moves the branch to that ref forcefully
 
 It reverses changes by moving a branch reference backwards in time to an older commit, as if the commit didn't happened.
 
-[image](https://user-images.githubusercontent.com/68910240/213101857-5097db21-e554-4efe-8b7c-b673877c7ec2.png)
+
 
 While resetting works great for local branches on your own machine, its method of "rewriting history" doesn't work for remote branches that others are using.
 
@@ -161,7 +162,7 @@ While resetting works great for local branches on your own machine, its method o
 
 In order to reverse changes and _share_ those reversed changes with others, we need to use **git revert** which creates a new commit.
 
-[image](https://user-images.githubusercontent.com/68910240/213102220-bc17605c-00a9-4f39-a015-1669a4b1fbd8.png)
+![download](https://user-images.githubusercontent.com/68910240/213365364-c30c8ec6-ba62-433b-9c58-6faf34aa6dc5.png)
 
 ```
 Commands:
@@ -220,7 +221,7 @@ git remote add origin <url>
 Remote branches reflect the state of remote repositories (since you last talked to those remote repositories). They help you understand the difference between your local work and what work is public
 Remote branches have the special property that when you check them out, you are put into detached `HEAD` mode. Git does this on purpose because you can't work on these branches directly; you have to work elsewhere and then share your work with the remote
 
-[image](https://user-images.githubusercontent.com/68910240/213125328-d2f0e21f-9adb-49d2-855e-41953964f21a.png)
+
 
 ## Interacting with remote branches
 
@@ -259,3 +260,28 @@ git stash show -p STASH-NAME //Preview changes that would occur when applying st
 git stash pop STASH-NAME // Apply changes and removes from stash
 git stash drop STASH-NAME // Delete a particular saved item
 ```
+## Github & GitLab
+GitHub and GitLab are Internet hosting services for software development and version control using Git. There are few small changes between them:
+- GitLab is open source while Github is not, It is owned and maintained by Microsoft.
+- GitHub allows users to have free private repository but with a maximum of three collaborators, while GitLab also provides free unlimited private repository.
+- Github is used for sharing the work in front of the public, while GitLab is a cloud-native application and is highly secure.
+
+## Forking
+Fork is a process to copy someone's or others repositories into our's or any account we have access to.
+This allows you to make changes to the code without affecting the original repository. Once you have made your changes, you can submit a pull request to the original repository, asking the maintainers to review and merge your changes. This is a common workflow used in open-source development.
+
+
+## Pull/Merge Requests
+Pull requests in Github or Merge requests in GitLab are essentially the same thing, It is a way for this cloud repositories to facilitate collaborative development.
+The main branch or any other branch in these cloud repositories are protected from changes via direct pushes, instead the standard way of development is to create a new branch, make changes to it and then request it to be merged onto main branch.
+Here is the step by step procedure: 
+
+
+1. Fork the repository: git clone <url>
+2. Create a new branch: git checkout -b my-new-feature
+3. Make changes to the codebase
+1. Commit the changes: git commit -am 'Add my new feature'
+1. Push the changes to your fork: git push origin my-new-feature
+1. Submit a pull request to the original repository by navigating to your fork on GitHub and clicking the "Compare & pull request" button.
+
+A merge request will be similar but the commands to be used might be different based on the Git management tool used.
