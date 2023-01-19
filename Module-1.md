@@ -106,6 +106,7 @@ git checkout -b <branchname> //creates the branch and switches to it
 **Head** is a reference that points to the current branch and commit that it points to.
 
 ### git merge
+
 It merges or consumes the branch into your current branch, combining all the changes and showing if there is conflicts.
 
 ```
@@ -115,6 +116,7 @@ git merge <otherbranch> //merge 'otherbranch' into your current branch, other br
 [image](https://user-images.githubusercontent.com/68910240/213088437-ec3654a0-a16c-4847-848c-fd9aac841a6b.png)
 
 ### git rebase
+
 It takes the current branch and appends it to other branch. In my words , it let your branch overtake other branch.
 
 ```
@@ -123,7 +125,8 @@ git rebase <otherbranch> //takes current branch and append it to  'otherbranch',
 
 [image](https://user-images.githubusercontent.com/68910240/213088698-c18f19c9-281b-492d-849c-87b559eaf3e4.png)
 
-### checking into a commit
+### git checkout
+
 We can check into a specific commit and see the snapshot of the project at that time, the HEAD get detached at the time and you cannot do any operations in this state.
 
 ```
@@ -144,17 +147,19 @@ Commands:
 git branch -f <branchname> <ref> //moves the branch to that ref forcefully
 ```
 
-## Reversing changes- reset and revert
-### git reset ###
+## Reversing changes
+
+### git reset
+
 It reverses changes by moving a branch reference backwards in time to an older commit, as if the commit didn't happened.
 
-  [image](https://user-images.githubusercontent.com/68910240/213101857-5097db21-e554-4efe-8b7c-b673877c7ec2.png)
+[image](https://user-images.githubusercontent.com/68910240/213101857-5097db21-e554-4efe-8b7c-b673877c7ec2.png)
 
 While resetting works great for local branches on your own machine, its method of "rewriting history" doesn't work for remote branches that others are using.
 
 ### git revert
-In order to reverse changes and _share_ those reversed changes with others, we need to use **git revert** which creates a new commit.
 
+In order to reverse changes and _share_ those reversed changes with others, we need to use **git revert** which creates a new commit.
 
 [image](https://user-images.githubusercontent.com/68910240/213102220-bc17605c-00a9-4f39-a015-1669a4b1fbd8.png)
 
@@ -164,7 +169,9 @@ git reset <ref> //moves the current branch to that ref (similar to branch -f)
 
 git revert <branchname> <ref> //reverse changes to snapshot at the time of ref
 ```
+
 ## Cherrypick
+
 It's a very straightforward way of saying that you would like to copy a series of commits below your current location (`HEAD`).
 
 ```
@@ -218,6 +225,7 @@ Remote branches have the special property that when you check them out, you are 
 ## Interacting with remote branches
 
 ### git fetch
+
 It allows us to update these remote repositories to their remote version
 git fetch performs two main steps It:
 
@@ -233,10 +241,21 @@ It allows us to maintain compatiability with the remote branches. It does two ta
 - git fetch (downloading and updating our remote branches)
 - git merge (merging all the respective remote branches)
 
-
 ### git push
 
 It allows us to do the reverse of git pull, it publishes your changes onto remote branches and remote repository
 git push is denied if there is a conflict in file history.
 thus firstly we need to pull changes, make them compatible and then push is allowed
 
+## Stashing
+The git stash command takes your uncommitted changes (both staged and unstaged), saves them away for later use, and then reverts them from your working copy.
+```
+git stash //add changes to stash stack
+git stash save "message" // Stash a copy of your current changes with message
+git stash list //show list of stashed changes
+git stash apply stash@{0} //Retrieve Stash
+git stash clear //Clear stash list
+git stash show -p STASH-NAME //Preview changes that would occur when applying stash
+git stash pop STASH-NAME // Apply changes and removes from stash
+git stash drop STASH-NAME // Delete a particular saved item
+```
