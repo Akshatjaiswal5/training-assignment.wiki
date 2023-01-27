@@ -87,3 +87,87 @@ Java has a set of naming conventions that are used to make the code more readabl
 -   Constant names and  enumeration values should be in uppercase letters and separated by underscores (e.g. MY_CONSTANT_NAME)
 -   Package names should be in lowercase letters and use reverse domain name notation (e.g. com.example.mypackage)
 
+#  OOPs
+OOP (Object-oriented programming) is a programming paradigm in Java that focuses on objects and their interactions. It includes concepts like encapsulation, inheritance, polymorphism, and overloading/overriding methods. It helps to create reusable, maintainable and modular code. Java is not a fully object-oriented language as it has support for primitive data types as well.
+
+## Encapsulation
+In Java, encapsulation is achieved by using the private keyword to declare an object's variables, and providing public methods to access and modify their values. For example:
+```
+class MyClass {
+   private int x;
+
+   public int getX() {
+      return x;
+   }
+   public void setX(int x) {
+      this.x = x;
+   }
+}
+
+```
+In the above example, the variable "x" is declared as private, and can only be accessed and modified through the public methods "getX()" and "setX()".
+## Inheritance
+In Java, inheritance is achieved by using the extends keyword to create a new class that inherits from an existing class. For example:
+```
+class ParentClass {
+   // properties and methods
+}
+
+class ChildClass extends ParentClass {
+   // properties and methods
+}
+```
+In the above example, "ChildClass" inherits all the properties and methods of "ParentClass".
+## Polymorphism
+In Java, polymorphism is achieved through the use of interfaces and abstract classes, as well as the use of the keyword "override" when a derived class provides a different implementation for a method defined in its base class. For example,
+```
+interface Shape {
+   void draw();
+}
+
+class Rectangle implements Shape {
+   public void draw() {
+      // implementation
+   }
+}
+
+class Circle implements Shape {
+   public void draw() {
+      // implementation
+   }
+}
+```
+In the above example, the interfaces Shape and classes Rectangle and Circle are using polymorphism.
+## Overriding
+In Java, overriding is achieved by using the @Override annotation when a derived class provides a different implementation for a method defined in its base class. For example,
+```
+class ParentClass {
+   public void display() {
+      System.out.println("Parent Class");
+   }
+}
+
+class ChildClass extends ParentClass {
+   @Override
+   public void display() {
+      System.out.println("Child Class");
+   }
+}
+```
+In the above example, the method "display()" in "ChildClass" is overriding the method with the same name in "ParentClass".
+
+## Overloading
+In Java, overloading is achieved by having two or more methods in the same class with the same name but different parameters.
+For example,
+```
+class OverloadingExample {
+   public void display(int x) {
+      System.out.println("Integer: " + x);
+   }
+
+   public void display(double x) {
+      System.out.println("Double: " + x);
+   }
+}
+```
+In the above example, the class "OverloadingExample" has two methods with the same name "display" but with different parameters.
